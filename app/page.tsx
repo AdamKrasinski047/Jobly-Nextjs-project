@@ -1,101 +1,55 @@
-import Image from "next/image";
+import Image from 'next/image';
+import Logo from '../assets/logo.svg'; 
+import LandingImg from '../assets/main.svg'; 
+import Link from 'next/link';
+import { buttonVariants } from '@/components/ui/button';
+
 
 export default function Home() {
   return (
-    <div className="grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20 font-[family-name:var(--font-geist-sans)]">
-      <main className="flex flex-col gap-8 row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="https://nextjs.org/icons/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="list-inside list-decimal text-sm text-center sm:text-left font-[family-name:var(--font-geist-mono)]">
-          <li className="mb-2">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] px-1 py-0.5 rounded font-semibold">
-              app/page.tsx
-            </code>
-            .
-          </li>
-          <li>Save and see your changes instantly.</li>
-        </ol>
+    <main className="min-h-screen bg-slate-50 dark:bg-slate-950">
+      {/* Header z oryginalnym logo i autorską nazwą */}
+      <header className='max-w-7xl mx-auto px-6 py-8 flex items-center gap-3'>
+        <Image src={Logo} alt='Jobler Logo' className="h-10 w-auto" />
+        <span className="text-3xl font-black tracking-tight text-slate-900 dark:text-white">Jobler</span>
+      </header>
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="https://nextjs.org/icons/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:min-w-44"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+      <section className='max-w-7xl mx-auto px-6 h-[calc(100vh-120px)] grid lg:grid-cols-2 gap-12 lg:gap-8 items-center'>
+        <div className="flex flex-col items-start gap-6">
+          <div className="inline-flex items-center rounded-full border border-primary/20 bg-primary/10 px-3 py-1 text-sm font-medium text-primary">
+            Twój osobisty asystent rekrutacji
+          </div>          
+          <h1 className='text-5xl md:text-6xl lg:text-7xl font-extrabold tracking-tight leading-tight'>
+            Przejmij kontrolę nad <span className='text-primary'>karierą</span>
+          </h1>         
+          <p className='text-lg text-muted-foreground max-w-lg leading-relaxed'>
+            Przestań gubić się w arkuszach kalkulacyjnych. Śledź wysłane CV, monitoruj statusy rozmów kwalifikacyjnych i analizuj oferty pracy w jednym, przejrzystym dashboardzie.
+          </p>        
+          <div className="flex flex-col sm:flex-row gap-4 mt-4 w-full sm:w-auto">
+            <Link 
+              href='/add-job' 
+              className={buttonVariants({ size: "lg", className: "rounded-full px-8 h-12 text-base" })}
+            >
+              Rozpocznij za darmo
+            </Link>
+            <Link 
+              href='/jobs' 
+              className={buttonVariants({ variant: "outline", size: "lg", className: "rounded-full px-8 h-12 text-base bg-transparent border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800" })}
+            >
+              Zobacz panel
+            </Link>
+          </div>
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-6 flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="https://nextjs.org/icons/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
+        <div className="relative hidden lg:block p-8 bg-white dark:bg-slate-900 rounded-[2rem] shadow-2xl border border-slate-100 dark:border-slate-800 transform hover:-translate-y-2 transition-transform duration-500">
+          <div className="absolute inset-0 bg-gradient-to-tr from-primary/5 to-transparent rounded-[2rem] pointer-events-none" />
+          <Image 
+            src={LandingImg} 
+            alt='Panel zarządzania aplikacjami o pracę' 
+            className='w-full h-auto drop-shadow-md relative z-10' 
+            priority 
           />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="https://nextjs.org/icons/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="https://nextjs.org/icons/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
-    </div>
+        </div>
+      </section>
+    </main>
   );
 }
