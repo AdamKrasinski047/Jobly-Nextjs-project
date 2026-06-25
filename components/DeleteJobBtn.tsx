@@ -1,6 +1,6 @@
+'use client';
+
 import { Button } from './ui/button';
-import { Badge } from './ui/badge';
-import JobInfo from './JobInfo';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { deleteJobAction } from '@/utils/actions';
 import { toast } from 'sonner';
@@ -30,6 +30,7 @@ function DeleteJobBtn({ id }: { id: string }) {
       onClick={() => {
         mutate(id);
       }}
+      className='px-6 rounded-full'
     >
       {isPending ? 'deleting...' : 'delete'}
     </Button>

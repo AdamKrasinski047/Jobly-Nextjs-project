@@ -18,7 +18,6 @@ import { useRouter } from 'next/navigation';
 import { toast } from 'sonner';
 
 function CreateJobForm() {
-  // 1. Define your form.
   const form = useForm<CreateAndEditJobType>({
     resolver: zodResolver(createAndEditJobSchema),
     defaultValues: {
@@ -46,7 +45,6 @@ function CreateJobForm() {
       queryClient.invalidateQueries({ queryKey: ['charts'] });
 
       router.push('/jobs');
-      // form.reset();
     },
   });
 
@@ -61,30 +59,22 @@ function CreateJobForm() {
         className='bg-muted p-8 rounded'
       >
         <h2 className='capitalize font-semibold text-4xl mb-6'>add job</h2>
-        <div className='grid gap-4 md:grid-cols-2 lg:grid-cols-3 items-start'>
-          {/* position */}
-          <CustomFormField name='position' control={form.control} />
-          {/* company */}
+        <div className='grid gap-4 md:grid-cols-2 lg:grid-cols-3 items-start'>     
+          <CustomFormField name='position' control={form.control} />      
           <CustomFormField name='company' control={form.control} />
-          {/* location */}
           <CustomFormField name='location' control={form.control} />
-
-          {/* job status */}
           <CustomFormSelect
             name='status'
             control={form.control}
             labelText='job status'
             items={Object.values(JobStatus)}
           />
-          {/* job  type */}
           <CustomFormSelect
             name='mode'
             control={form.control}
             labelText='job mode'
             items={Object.values(JobMode)}
           />
-
-          {/* Właściwy przycisk na swoim miejscu */}
           <Button type='submit' className='self-end capitalize' disabled={isPending}>
             {isPending ? 'loading...' : 'create job'}
           </Button>
