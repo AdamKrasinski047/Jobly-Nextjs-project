@@ -1,3 +1,4 @@
+import { Control, FieldValues, Path } from 'react-hook-form';
 import {
   Select,
   SelectContent,
@@ -14,21 +15,35 @@ import {
 } from '@/components/ui/form';
 import { Input } from './ui/input';
 
-type CustomFormFieldProps = {
-  name: string;
-  control: any; // Ucinamy problem z walidacją typów RHF
+type CustomFormFieldProps<T extends FieldValues> = {
+  name: Path<T>;
+  control: Control<T>;
+  labelText?: string;
+  placeholder?: string;
 };
 
-export function CustomFormField({ name, control }: CustomFormFieldProps) {
+export function CustomFormField<T extends FieldValues>({
+  name,
+  control,
+  labelText,
+  placeholder,
+}: CustomFormFieldProps<T>) {
   return (
     <FormField
       control={control}
       name={name}
       render={({ field }) => (
         <FormItem>
-          <FormLabel className='capitalize'>{name}</FormLabel>
+          <FormLabel className='text-sm font-medium text-foreground'>
+            {labelText || name}
+          </FormLabel>
           <FormControl>
-            <Input {...field} />
+            <Input
+              id={`field-${String(name)}`}
+              placeholder={placeholder}
+              className='h-10 bg-background'
+              {...field}
+            />
           </FormControl>
           <FormMessage />
         </FormItem>
@@ -37,40 +52,57 @@ export function CustomFormField({ name, control }: CustomFormFieldProps) {
   );
 }
 
-type CustomFormSelectProps = {
-  name: string;
-  control: any; // Ucinamy problem z walidacją typów RHF
-  items: string[];
+export type SelectOption = {
+  value: string;
+  label: string;
+};
+
+type CustomFormSelectProps<T extends FieldValues> = {
+  name: Path<T>;
+  control: Control<T>;
+  options: SelectOption[];
   labelText?: string;
 };
 
-export function CustomFormSelect({
+export function CustomFormSelect<T extends FieldValues>({
   name,
   control,
-  items,
+  options,
   labelText,
-}: CustomFormSelectProps) {
+}: CustomFormSelectProps<T>) {
+  const labelMap = new Map(options.map((opt) => [opt.value, opt.label]));
+
   return (
     <FormField
       control={control}
       name={name}
       render={({ field }) => (
         <FormItem>
-          <FormLabel className='capitalize'>{labelText || name}</FormLabel>
-          <Select onValueChange={field.onChange} defaultValue={field.value}>
-            <FormControl>
-              <SelectTrigger>
-                <SelectValue />
-              </SelectTrigger>
-            </FormControl>
-            <SelectContent>
-              {items.map((item) => {
-                return (
-                  <SelectItem key={item} value={item}>
-                    {item}
-                  </SelectItem>
-                );
-              })}
+          <FormLabel className='text-sm font-medium text-foreground'>
+            {labelText || name}
+          </FormLabel>
+          <Select
+            value={field.value}
+            onValueChange={(val) => {
+              if (val) field.onChange(val);
+            }}
+          >
+            <SelectTrigger
+              id={`select-${String(name)}`}
+              className='h-10 w-full bg-background'
+            >
+              <SelectValue>
+                {(value: string | null) =>
+                  value ? labelMap.get(value) ?? value : 'Wybierz...'
+                }
+              </SelectValue>
+            </SelectTrigger>
+            <SelectContent alignItemWithTrigger={false}>
+              {options.map((option) => (
+                <SelectItem key={option.value} value={option.value}>
+                  {option.label}
+                </SelectItem>
+              ))}
             </SelectContent>
           </Select>
           <FormMessage />

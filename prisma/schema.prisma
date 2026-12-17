@@ -17,4 +17,8 @@ model Job {
   location  String
   status    String
   mode      String
+
+  @@index([clerkId])
+  @@index([clerkId, status])
+  @@index([clerkId, createdAt])
 }

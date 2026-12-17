@@ -1,36 +1,55 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Jobly — System zarządzania aplikacjami o pracę
 
-## Getting Started
+Nowoczesna aplikacja webowa do śledzenia wysłanych CV, etapów rozmów kwalifikacyjnych oraz analityki rekrutacyjnej. Zbudowana na **Next.js 16 (App Router)**, **React 19**, **TypeScript**, **Tailwind CSS v4**, **Prisma ORM** oraz **Clerk**.
 
-First, run the development server:
+## Najważniejsze funkcje
+
+- **Szybkie zarządzanie aplikacjami** — dodawanie, edycja oraz dwuetapowe potwierdzenie usunięcia zgłoszeń.
+- **Zmiana statusu jednym kliknięciem** — błyskawiczna aktualizacja etapu (*Oczekujące*, *Rozmowa*, *Oferta*, *Odrzucona*) prosto z karty lub wiersza tabeli.
+- **Zaawansowane filtrowanie i sortowanie** — wyszukiwanie na żywo (po stanowisku, firmie i lokalizacji, bez rozróżniania wielkości liter), filtrowanie po statusie i trybie pracy oraz sortowanie.
+- **Dwa tryby widoku + eksport CSV** — przełączanie pomiędzy widokiem kart a kompaktową tabelą oraz eksport przefiltrowanych danych do pliku CSV (z kodowaniem UTF-8 BOM dla polskich znaków w Excelu).
+- **Analityka rekrutacji** — wskaźnik skuteczności CV, rozkład statusów i form współpracy oraz interaktywny wykres z ostatnich 6 miesięcy dostosowany do trybu jasnego i ciemnego.
+- **Tryb demonstracyjny (fallback)** — po uruchomieniu bez skonfigurowanego `.env.local` aplikacja automatycznie działa w interaktywnym trybie demo z przykładowymi danymi.
+
+## Stack technologiczny
+
+- **Framework:** Next.js 16 (App Router, Server Actions) + React 19
+- **Język i walidacja:** TypeScript 5 + Zod + React Hook Form
+- **Style i UI:** Tailwind CSS v4 + Base UI / shadcn + Lucide Icons + next-themes
+- **Stan asynchroniczny:** TanStack Query v5 (SSR Hydration)
+- **Baza danych i Auth:** PostgreSQL + Prisma 6 + Clerk (`@clerk/nextjs` v7)
+- **Wykresy:** Recharts 3
+
+## Uruchomienie lokalne
+
+1. Zainstaluj zależności:
+
+```bash
+npm install
+```
+
+2. Skopiuj plik `.env.example` do `.env.local` i uzupełnij dane połączenia z PostgreSQL oraz klucze Clerk (opcjonalne do samego podglądu UI w trybie demo):
+
+```bash
+cp .env.example .env.local
+```
+
+3. Wypchnij schemat bazy danych Prisma i (opcjonalnie) zasiej przykładowe dane:
+
+```bash
+npx prisma db push
+CLERK_USER_ID="twoje_clerk_user_id" npm run seed
+```
+
+4. Uruchom serwer deweloperski:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Przydatne skrypty
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `npm run dev` — serwer deweloperski
+- `npm run build` — generowanie klienta Prisma i produkcyjny build Next.js
+- `npm run typecheck` — weryfikacja typów TypeScript (`tsc --noEmit`)
+- `npm run lint` — sprawdzenie kodu za pomocą ESLint 9

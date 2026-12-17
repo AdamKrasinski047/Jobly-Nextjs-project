@@ -1,6 +1,8 @@
 'use client';
+
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { Button } from './ui/button';
 
 type ButtonContainerProps = {
   currentPage: number;
@@ -12,33 +14,32 @@ type ButtonProps = {
   activeClass: boolean;
 };
 
-import { Button } from './ui/button';
 function ButtonContainer({ currentPage, totalPages }: ButtonContainerProps) {
   const searchParams = useSearchParams();
   const router = useRouter();
   const pathname = usePathname();
 
-  const pageButtons = Array.from({ length: totalPages }, (_, i) => i + 1);
-
   const handlePageChange = (page: number) => {
-    const defaultParams = {
-      search: searchParams.get('search') || '',
-      jobStatus: searchParams.get('jobStatus') || '',
-      page: String(page),
-    };
-
-    let params = new URLSearchParams(defaultParams);
-
-    router.push(`${pathname}?${params.toString()}`);
+    const params = new URLSearchParams(searchParams.toString());
+    if (page <= 1) {
+      params.delete('page');
+    } else {
+      params.set('page', String(page));
+    }
+    const query = params.toString();
+    router.push(query ? `${pathname}?${query}` : pathname);
   };
 
   const addPageButton = ({ page, activeClass }: ButtonProps) => {
     return (
       <Button
-        key={page}
+        key={`page-${page}`}
+        id={`pagination-page-${page}`}
         size='icon'
         variant={activeClass ? 'default' : 'outline'}
         onClick={() => handlePageChange(page)}
+        className='size-9 font-medium'
+        aria-current={activeClass ? 'page' : undefined}
       >
         {page}
       </Button>
@@ -46,21 +47,24 @@ function ButtonContainer({ currentPage, totalPages }: ButtonContainerProps) {
   };
 
   const renderPageButtons = () => {
-    const pageButtons = [];
-    // first page
+    const pageButtons: React.ReactNode[] = [];
+
     pageButtons.push(
       addPageButton({ page: 1, activeClass: currentPage === 1 })
     );
-    // dots
 
     if (currentPage > 3) {
       pageButtons.push(
-        <Button size='icon' variant='outline' key='dots-1'>
-          ...
-        </Button>
+        <span
+          key='dots-start'
+          className='inline-flex size-9 items-center justify-center text-sm text-muted-foreground select-none'
+          aria-hidden='true'
+        >
+          …
+        </span>
       );
     }
-    // one before current page
+
     if (currentPage !== 1 && currentPage !== 2) {
       pageButtons.push(
         addPageButton({
@@ -69,7 +73,7 @@ function ButtonContainer({ currentPage, totalPages }: ButtonContainerProps) {
         })
       );
     }
-    // current page
+
     if (currentPage !== 1 && currentPage !== totalPages) {
       pageButtons.push(
         addPageButton({
@@ -78,7 +82,6 @@ function ButtonContainer({ currentPage, totalPages }: ButtonContainerProps) {
         })
       );
     }
-    // one after current page
 
     if (currentPage !== totalPages && currentPage !== totalPages - 1) {
       pageButtons.push(
@@ -88,52 +91,61 @@ function ButtonContainer({ currentPage, totalPages }: ButtonContainerProps) {
         })
       );
     }
+
     if (currentPage < totalPages - 2) {
       pageButtons.push(
-        <Button size='icon' variant='outline' key='dots-1'>
-          ...
-        </Button>
+        <span
+          key='dots-end'
+          className='inline-flex size-9 items-center justify-center text-sm text-muted-foreground select-none'
+          aria-hidden='true'
+        >
+          …
+        </span>
       );
     }
-    pageButtons.push(
-      addPageButton({
-        page: totalPages,
-        activeClass: currentPage === totalPages,
-      })
-    );
+
+    if (totalPages > 1) {
+      pageButtons.push(
+        addPageButton({
+          page: totalPages,
+          activeClass: currentPage === totalPages,
+        })
+      );
+    }
+
     return pageButtons;
   };
 
   return (
-    <div className='flex  gap-x-2'>
-      {/* prev */}
+    <nav
+      className='flex flex-wrap items-center gap-1.5'
+      aria-label='Paginacja listy aplikacji'
+    >
       <Button
-        className='flex items-center gap-x-2 '
+        id='pagination-prev'
+        className='h-9 px-3 gap-1'
         variant='outline'
-        onClick={() => {
-          let prevPage = currentPage - 1;
-          if (prevPage < 1) prevPage = totalPages;
-          handlePageChange(prevPage);
-        }}
+        disabled={currentPage <= 1}
+        onClick={() => handlePageChange(currentPage - 1)}
       >
-        <ChevronLeft />
-        prev
+        <ChevronLeft className='size-4' />
+        <span className='hidden sm:inline'>Poprzednia</span>
       </Button>
+
       {renderPageButtons()}
-      {/* next */}
+
       <Button
-        className='flex items-center gap-x-2 '
-        onClick={() => {
-          let nextPage = currentPage + 1;
-          if (nextPage > totalPages) nextPage = 1;
-          handlePageChange(nextPage);
-        }}
+        id='pagination-next'
+        className='h-9 px-3 gap-1'
         variant='outline'
+        disabled={currentPage >= totalPages}
+        onClick={() => handlePageChange(currentPage + 1)}
       >
-        next
-        <ChevronRight />
+        <span className='hidden sm:inline'>Następna</span>
+        <ChevronRight className='size-4' />
       </Button>
-    </div>
+    </nav>
   );
 }
+
 export default ButtonContainer;

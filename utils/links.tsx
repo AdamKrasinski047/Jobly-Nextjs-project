@@ -1,26 +1,30 @@
-import { AreaChart, Layers, AppWindow } from 'lucide-react';
+import { BarChart3, BriefcaseBusiness, PlusCircle } from 'lucide-react';
 
-type NavLink = {
+export type NavLink = {
   href: string;
   label: string;
+  description: string;
   icon: React.ReactNode;
 };
 
 const links: NavLink[] = [
   {
-    href: '/add-job',
-    label: 'add job',
-    icon: <Layers />,
+    href: '/jobs',
+    label: 'Aplikacje',
+    description: 'Lista i filtrowanie wysłanych CV',
+    icon: <BriefcaseBusiness className='size-4' />,
   },
   {
-    href: '/jobs',
-    label: 'all jobs',
-    icon: <AppWindow />,
+    href: '/add-job',
+    label: 'Dodaj aplikację',
+    description: 'Zapisz nowe zgłoszenie o pracę',
+    icon: <PlusCircle className='size-4' />,
   },
   {
     href: '/stats',
-    label: 'stats',
-    icon: <AreaChart />,
+    label: 'Statystyki',
+    description: 'Analityka i postępy rekrutacji',
+    icon: <BarChart3 className='size-4' />,
   },
 ];
 
