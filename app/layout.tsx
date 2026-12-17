@@ -1,14 +1,31 @@
-import type { Metadata } from "next";
-import { Inter } from "next/font/google";
-// @ts-ignore: side-effect CSS import may require ambient type declarations
-import "./globals.css";
-import { cn } from "@/lib/utils";
-import Providers from "./providers";
-const inter = Inter({ subsets: ["latin"] });
-import {ClerkProvider} from '@clerk/nextjs'
+import type { Metadata } from 'next';
+import { Plus_Jakarta_Sans } from 'next/font/google';
+import './globals.css';
+import { cn } from '@/lib/utils';
+import Providers from './providers';
+import { ClerkProvider } from '@clerk/nextjs';
+import { isClerkConfigured } from '@/utils/env';
+
+const jakarta = Plus_Jakarta_Sans({
+  subsets: ['latin', 'latin-ext'],
+  variable: '--font-jakarta',
+  display: 'swap',
+});
+
 export const metadata: Metadata = {
-  title: "Jobify Dev",
-  description: "Job application tracking system for job hunters",
+  title: {
+    default: 'Jobly — Zarządzanie aplikacjami o pracę',
+    template: '%s | Jobly',
+  },
+  description:
+    'Nowoczesny system śledzenia wysłanych CV, rozmów kwalifikacyjnych i statystyk rekrutacyjnych w jednym miejscu.',
+  keywords: [
+    'aplikacje o pracę',
+    'rekrutacja IT',
+    'śledzenie CV',
+    'job tracker',
+    'kariera',
+  ],
 };
 
 export default function RootLayout({
@@ -16,13 +33,17 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  return (
-<ClerkProvider>
-      <html lang="pl" suppressHydrationWarning>
-      <body className={cn(inter.className, "antialiased")}>
+  const content = (
+    <html lang='pl' suppressHydrationWarning className={jakarta.variable}>
+      <body className={cn(jakarta.className, 'min-h-screen antialiased')}>
         <Providers>{children}</Providers>
       </body>
     </html>
-</ClerkProvider>
   );
+
+  if (!isClerkConfigured()) {
+    return content;
+  }
+
+  return <ClerkProvider>{content}</ClerkProvider>;
 }

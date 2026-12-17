@@ -1,44 +1,64 @@
-import {
-  Card,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from '@/components/ui/card';
-
+import { Card, CardContent } from '@/components/ui/card';
 import { Skeleton } from './ui/skeleton';
+import { cn } from '@/lib/utils';
 
 type StatsCardsProps = {
   title: string;
-  value: number;
+  value: number | string;
+  subtitle?: string;
+  icon?: React.ReactNode;
+  toneClassName?: string;
 };
 
-function StatsCards({ title, value }: StatsCardsProps) {
+function StatsCard({
+  title,
+  value,
+  subtitle,
+  icon,
+  toneClassName = 'bg-primary/10 text-primary',
+}: StatsCardsProps) {
   return (
-    <Card className='bg-muted'>
-      <CardHeader className='flex flex-row justify-between items-center'>
-        <CardTitle className='capitalize'>{title}</CardTitle>
-        <CardDescription className='text-4xl font-extrabold text-primary mt-[0px!important]'>
-          {value}
-        </CardDescription>
-      </CardHeader>
+    <Card className='bg-card border border-border ring-0 shadow-xs'>
+      <CardContent className='p-5 flex items-start justify-between gap-4'>
+        <div className='space-y-1 min-w-0'>
+          <p className='text-xs font-semibold uppercase tracking-wider text-muted-foreground'>
+            {title}
+          </p>
+          <p className='text-3xl font-extrabold tracking-tight text-foreground'>
+            {value}
+          </p>
+          {subtitle && (
+            <p className='text-xs text-muted-foreground pt-0.5'>{subtitle}</p>
+          )}
+        </div>
+        {icon && (
+          <div
+            className={cn(
+              'flex size-10 shrink-0 items-center justify-center rounded-xl',
+              toneClassName
+            )}
+          >
+            {icon}
+          </div>
+        )}
+      </CardContent>
     </Card>
   );
 }
 
 export function StatsLoadingCard() {
   return (
-    <Card className='w-[330px] h-[88px]'>
-      <CardHeader className='flex flex-row justify-between items-center'>
-        <div className='flex items-center space-x-4'>
-          <Skeleton className='h-12 w-12 rounded-full' />
-          <div className='space-y-2'>
-            <Skeleton className='h-4 w-[150px]' />
-            <Skeleton className='h-4 w-[100px]' />
-          </div>
+    <Card className='bg-card border border-border ring-0 shadow-xs'>
+      <CardContent className='p-5 flex items-start justify-between gap-4'>
+        <div className='space-y-2.5 flex-1'>
+          <Skeleton className='h-3.5 w-28' />
+          <Skeleton className='h-8 w-16' />
+          <Skeleton className='h-3 w-36' />
         </div>
-      </CardHeader>
+        <Skeleton className='size-10 rounded-xl shrink-0' />
+      </CardContent>
     </Card>
   );
 }
 
-export default StatsCards;
+export default StatsCard;
